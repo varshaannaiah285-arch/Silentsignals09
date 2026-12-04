@@ -1,11 +1,7 @@
 package com.silentsignals.model;
 
 /**
- * Represents a Basic Need communication card (e.g., Water, Food, Restroom, Sleep, Help).
- *
- * OOPS Concepts:
- * - INHERITANCE: Extends CommunicationCard.
- * - POLYMORPHISM: Overrides formatForMessage() to express physical or immediate needs.
+ * Represents a Basic Need communication card (e.g., Water, Food, Washroom, Medicine).
  */
 public class NeedCard extends CommunicationCard {
 
@@ -14,6 +10,7 @@ public class NeedCard extends CommunicationCard {
     public NeedCard(String id, String label, String iconKey, String urgencyLevel, boolean custom) {
         super(id, label, iconKey, "needs", custom);
         setUrgencyLevel(urgencyLevel);
+        withContexts("home", "hospital", "everyday");
     }
 
     public NeedCard(String id, String label, String iconKey, String urgencyLevel) {
@@ -31,18 +28,21 @@ public class NeedCard extends CommunicationCard {
     @Override
     public String formatForMessage() {
         String lower = getLabel().toLowerCase();
-        if ("sleep".equals(lower)) {
-            return "I need to sleep";
+        if ("hungry".equals(lower) || "thirsty".equals(lower)) {
+            return "I am " + lower;
         }
-        if ("restroom".equals(lower)) {
-            return "I need the restroom";
+        if ("sleep".equals(lower) || "rest".equals(lower)) {
+            return "I need to " + lower;
+        }
+        if ("washroom".equals(lower) || "restroom".equals(lower)) {
+            return "I need the " + lower;
         }
         return "I need " + lower;
     }
 
     @Override
     public String getCardColor() {
-        return "#7CE8A6";
+        return "#DDE8DE";
     }
 
     @Override

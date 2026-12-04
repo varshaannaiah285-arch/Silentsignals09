@@ -3,6 +3,8 @@ package com.silentsignals.web;
 import com.silentsignals.model.Category;
 import com.silentsignals.model.CommunicationCard;
 import com.silentsignals.model.Message;
+import com.silentsignals.model.User;
+import com.silentsignals.model.UserPreferences;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -25,21 +27,11 @@ public final class JsonUtil {
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
             switch (c) {
-                case '\\':
-                    sb.append("\\\\");
-                    break;
-                case '"':
-                    sb.append("\\\"");
-                    break;
-                case '\n':
-                    sb.append("\\n");
-                    break;
-                case '\r':
-                    sb.append("\\r");
-                    break;
-                case '\t':
-                    sb.append("\\t");
-                    break;
+                case '\\': sb.append("\\\\"); break;
+                case '"': sb.append("\\\""); break;
+                case '\n': sb.append("\\n"); break;
+                case '\r': sb.append("\\r"); break;
+                case '\t': sb.append("\\t"); break;
                 default:
                     if (c < 0x20) {
                         sb.append(String.format("\\u%04x", (int) c));
@@ -51,7 +43,34 @@ public final class JsonUtil {
         return sb.toString();
     }
 
+    public static String userToJson(User user) {
+        return "{"
+                + "\"id\":" + user.getId() + ","
+                + "\"fullName\":\"" + escape(user.getFullName()) + "\","
+                + "\"email\":\"" + escape(user.getEmail()) + "\""
+                + "}";
+    }
+
+    public static String preferencesToJson(UserPreferences prefs) {
+        return "{"
+                + "\"profileName\":\"" + escape(prefs.getProfileName()) + "\","
+                + "\"speechRate\":" + prefs.getSpeechRate() + ","
+                + "\"largeCards\":" + prefs.isLargeCards() + ","
+                + "\"highContrast\":" + prefs.isHighContrast() + ","
+                + "\"autoSpeakCard\":" + prefs.isAutoSpeakCard() + ","
+                + "\"showIntro\":" + prefs.isShowIntro()
+                + "}";
+    }
+
     public static String cardToJson(CommunicationCard card) {
+        StringBuilder ctxJson = new StringBuilder("[");
+        int idx = 0;
+        for (String ctx : card.getContexts()) {
+            if (idx++ > 0) ctxJson.append(',');
+            ctxJson.append('"').append(escape(ctx)).append('"');
+        }
+        ctxJson.append(']');
+
         return "{"
                 + "\"id\":\"" + escape(card.getId()) + "\","
                 + "\"label\":\"" + escape(card.getLabel()) + "\","
@@ -61,7 +80,8 @@ public final class JsonUtil {
                 + "\"cardType\":\"" + escape(card.getCardType()) + "\","
                 + "\"cardColor\":\"" + escape(card.getCardColor()) + "\","
                 + "\"formattedPhrase\":\"" + escape(card.formatForMessage()) + "\","
-                + "\"behaviorTag\":\"" + escape(card.getBehaviorTag()) + "\""
+                + "\"behaviorTag\":\"" + escape(card.getBehaviorTag()) + "\","
+                + "\"contexts\":" + ctxJson
                 + "}";
     }
 
@@ -80,9 +100,7 @@ public final class JsonUtil {
         StringBuilder cardsJson = new StringBuilder("[");
         List<CommunicationCard> selected = msg.getSelectedCards();
         for (int i = 0; i < selected.size(); i++) {
-            if (i > 0) {
-                cardsJson.append(',');
-            }
+            if (i > 0) cardsJson.append(',');
             cardsJson.append(cardToJson(selected.get(i)));
         }
         cardsJson.append(']');
@@ -97,12 +115,16 @@ public final class JsonUtil {
     }
 
     public static String boardToJson(
+            User user,
+            UserPreferences preferences,
             List<Category> categories,
             List<CommunicationCard> cards,
             Message currentMessage,
             List<Message> savedMessages) {
         StringBuilder sb = new StringBuilder();
         sb.append('{');
+        sb.append("\"user\":").append(userToJson(user)).append(',');
+        sb.append("\"preferences\":").append(preferencesToJson(preferences)).append(',');
 
         sb.append("\"categories\":[");
         for (int i = 0; i < categories.size(); i++) {
@@ -134,10 +156,6 @@ public final class JsonUtil {
         return "{\"error\":\"" + escape(message) + "\"}";
     }
 
-    /**
-     * Parses a flat JSON object body like {"cardId":"emo-happy","index":0}
-     * into a string key-value map.
-     */
     public static Map<String, String> parseFlatJson(String json) {
         Map<String, String> result = new LinkedHashMap<>();
         if (json == null) {

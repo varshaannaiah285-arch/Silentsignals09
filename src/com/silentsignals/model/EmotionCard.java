@@ -1,11 +1,7 @@
 package com.silentsignals.model;
 
 /**
- * Represents an Emotion communication card (e.g., Happy, Sad, Angry).
- *
- * OOPS Concepts:
- * - INHERITANCE: Extends CommunicationCard.
- * - POLYMORPHISM: Overrides formatForMessage(), getCardColor(), getCardType(), getBehaviorTag().
+ * Represents an Emotion communication card (e.g., Happy, Calm, Confused).
  */
 public class EmotionCard extends CommunicationCard {
 
@@ -14,6 +10,7 @@ public class EmotionCard extends CommunicationCard {
     public EmotionCard(String id, String label, String iconKey, String moodTone, boolean custom) {
         super(id, label, iconKey, "emotions", custom);
         setMoodTone(moodTone);
+        withContexts("home", "college", "hospital", "everyday");
     }
 
     public EmotionCard(String id, String label, String iconKey) {
@@ -35,7 +32,7 @@ public class EmotionCard extends CommunicationCard {
 
     @Override
     public String getCardColor() {
-        return "#FFE67D";
+        return "#FBD9DD";
     }
 
     @Override

@@ -1,19 +1,16 @@
 package com.silentsignals.model;
 
 /**
- * Represents a Greeting / Social expression card (e.g., Hello, Thank you, Goodbye, Sorry).
- *
- * OOPS Concepts:
- * - INHERITANCE: Extends CommunicationCard.
- * - POLYMORPHISM: Overrides formatForMessage() with friendly social punctuation.
+ * Represents an Everyday Communication card (e.g., Yes, No, Thank you, Hello, I don't understand).
  */
 public class GreetingCard extends CommunicationCard {
 
     private String socialContext;
 
     public GreetingCard(String id, String label, String iconKey, String socialContext, boolean custom) {
-        super(id, label, iconKey, "greetings", custom);
+        super(id, label, iconKey, "everyday", custom);
         setSocialContext(socialContext);
+        withContexts("home", "college", "hospital", "everyday");
     }
 
     public GreetingCard(String id, String label, String iconKey) {
@@ -31,15 +28,19 @@ public class GreetingCard extends CommunicationCard {
     @Override
     public String formatForMessage() {
         String text = getLabel();
-        if ("sorry".equalsIgnoreCase(text)) {
+        String lower = text.toLowerCase();
+        if ("sorry".equals(lower)) {
             return "I am sorry";
+        }
+        if ("yes".equals(lower) || "no".equals(lower) || "maybe".equals(lower) || "please".equals(lower) || lower.startsWith("i ")) {
+            return text;
         }
         return text + "!";
     }
 
     @Override
     public String getCardColor() {
-        return "#FFB3D1";
+        return "#E6DDF3";
     }
 
     @Override
@@ -49,6 +50,6 @@ public class GreetingCard extends CommunicationCard {
 
     @Override
     public String getBehaviorTag() {
-        return "Greeting (" + socialContext + ")";
+        return "Everyday (" + socialContext + ")";
     }
 }

@@ -24,7 +24,7 @@ public class Message implements Speakable {
     private final List<CommunicationCard> selectedCards;
 
     public Message(String id) {
-        this.id = id;
+        setId(id);
         this.title = "";
         this.createdAt = LocalTime.now().format(TIME_FMT);
         this.selectedCards = new ArrayList<>();
@@ -34,9 +34,18 @@ public class Message implements Speakable {
      * Copy constructor used when saving a snapshot of the active message.
      */
     public Message(String id, String title, List<CommunicationCard> cards) {
-        this.id = id;
+        this(id, title, LocalTime.now().format(TIME_FMT), cards);
+    }
+
+    /**
+     * Restores a persisted message with its saved timestamp label.
+     */
+    public Message(String id, String title, String createdAt, List<CommunicationCard> cards) {
+        setId(id);
         this.title = (title == null) ? "" : title.trim();
-        this.createdAt = LocalTime.now().format(TIME_FMT);
+        this.createdAt = (createdAt == null || createdAt.trim().isEmpty())
+                ? LocalTime.now().format(TIME_FMT)
+                : createdAt.trim();
         this.selectedCards = new ArrayList<>(cards);
     }
 
@@ -45,7 +54,10 @@ public class Message implements Speakable {
     }
 
     public void setId(String id) {
-        this.id = id;
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("Message ID cannot be empty.");
+        }
+        this.id = id.trim();
     }
 
     public String getTitle() {

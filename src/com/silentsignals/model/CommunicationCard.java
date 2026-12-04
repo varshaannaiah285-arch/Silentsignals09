@@ -1,5 +1,9 @@
 package com.silentsignals.model;
 
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 /**
  * Abstract base class representing a visual communication card.
  *
@@ -14,6 +18,7 @@ public abstract class CommunicationCard implements Speakable {
     private String iconKey;
     private String categoryId;
     private boolean custom;
+    private final Set<String> contexts = new LinkedHashSet<>();
 
     protected CommunicationCard(String id, String label, String iconKey, String categoryId, boolean custom) {
         setId(id);
@@ -74,26 +79,36 @@ public abstract class CommunicationCard implements Speakable {
         this.custom = custom;
     }
 
+    public Set<String> getContexts() {
+        return Collections.unmodifiableSet(contexts);
+    }
+
+    public CommunicationCard withContexts(String... situationContexts) {
+        if (situationContexts != null) {
+            for (String ctx : situationContexts) {
+                if (ctx != null && !ctx.trim().isEmpty()) {
+                    this.contexts.add(ctx.trim().toLowerCase());
+                }
+            }
+        }
+        return this;
+    }
+
+    public boolean matchesContext(String context) {
+        if (context == null || context.trim().isEmpty() || "all".equalsIgnoreCase(context.trim())) {
+            return true;
+        }
+        return contexts.contains(context.trim().toLowerCase());
+    }
+
     // --- Abstract Methods (Polymorphic behavior defined by subclasses) ---
 
-    /**
-     * Converts the card label into a meaningful phrase when building a message.
-     */
     public abstract String formatForMessage();
 
-    /**
-     * Returns the card's pastel background color hex code for its category.
-     */
     public abstract String getCardColor();
 
-    /**
-     * Returns the specific card type name (e.g., "EmotionCard").
-     */
     public abstract String getCardType();
 
-    /**
-     * Returns a short description of how this card behaves in a sentence.
-     */
     public abstract String getBehaviorTag();
 
     // --- Interface Implementation (Speakable) ---

@@ -18,12 +18,12 @@ if errorlevel 1 (
 )
 
 echo Compiling Silent Signals Java sources...
-"%JAVAC_CMD%" -d out src\com\silentsignals\model\*.java src\com\silentsignals\service\*.java src\com\silentsignals\web\*.java src\com\silentsignals\test\*.java src\com\silentsignals\Main.java
+"%JAVAC_CMD%" -cp "lib/*" -d out src\com\silentsignals\model\*.java src\com\silentsignals\db\*.java src\com\silentsignals\service\*.java src\com\silentsignals\web\*.java src\com\silentsignals\test\*.java src\com\silentsignals\Main.java
 if errorlevel 1 (
-    echo Compilation failed! Make sure JDK 17+ is installed.
+    echo Compilation failed! Make sure JDK 17+ and lib/*.jar are present.
     pause
     exit /b 1
 )
 
 echo Starting Silent Signals on http://localhost:8080 ...
-"%JAVA_CMD%" -cp out com.silentsignals.Main 8080
+"%JAVA_CMD%" -cp "out;lib/*" com.silentsignals.Main 8080

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silent Signals – Communication Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Mobile Header Bar (visible on tablet/mobile) -->
+        <header class="mobile-topbar">
+            <button id="mobileSidebarToggle" class="mobile-menu-toggle" type="button" aria-label="Open menu">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <a href="/" class="mobile-brand">Silent Signals</a>
+            <button id="mobileAvatarBtn" class="avatar-chip compact" type="button" aria-label="Profile settings">
+                <span id="mobileAvatarInitials" class="avatar-circle">U</span>
+            </button>
+        </header>
+
+        <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+        <!-- LEFT SIDEBAR -->
+        <aside id="leftSidebar" class="left-sidebar" aria-label="Primary sidebar navigation">
+            <div class="sidebar-top">
+                <a href="/" class="sidebar-brand" title="Back to Silent Signals Landing Page">
+                    <span class="brand-emblem" aria-hidden="true">
+                        <svg viewBox="0 0 44 40" width="38" height="34" fill="none">
+                            <path d="M20 6C11.7 6 5 11.4 5 18c0 3.2 1.6 6.1 4.2 8.2L7 33l7.3-3.2c1.8.5 3.7.8 5.7.8 8.3 0 15-5.4 15-12s-6.7-12.6-15-12.6Z" stroke="#4A7053" stroke-width="2.6" stroke-linejoin="round" fill="#FBF8F3"/>
+                            <path d="M20 23.5s-5.5-3.6-5.5-7a3.2 3.2 0 0 1 5.5-2.1 3.2 3.2 0 0 1 5.5 2.1c0 3.4-5.5 7-5.5 7Z" fill="#4A7053"/>
+                            <path d="M36 6l3-2M38 11l4-.5M37 16l3 2" stroke="#4A7053" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="brand-wordmark">Silent<br>Signals</span>
+                </a>
+
+                <nav class="sidebar-nav" aria-label="Dashboard sections">
+                    <button class="sidebar-nav-item active" data-view="home" type="button">
+                        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+                        </svg>
+                        <span>Home</span>
+                    </button>
+                    <button class="sidebar-nav-item" data-view="saved" type="button">
+                        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <span>My Messages</span>
+                    </button>
+                    <button class="sidebar-nav-item" data-view="custom" type="button">
+                        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                            <path d="M17.5 14v7M14 17.5h7"/>
+                        </svg>
+                        <span>Custom Cards</span>
+                    </button>
+                    <button class="sidebar-nav-item" data-view="settings" type="button">
+                        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/>
+                        </svg>
+                        <span>Settings</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-affirmation" aria-hidden="true">
+                    <svg viewBox="0 0 48 34" width="38" height="28" fill="none">
+                        <path d="M24 30C24 19 16 14 8 15c2 8 8 12 16 15Z" fill="#B9C8B2"/>
+                        <path d="M24 30c0-11 8-16 16-15-2 8-8 12-16 15Z" fill="#9BB094"/>
+                        <path d="M24 13s-3.5-2.3-3.5-4.5a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 2.2-3.5 4.5-3.5 4.5Z" stroke="#6E826A" stroke-width="1.5"/>
+                    </svg>
+                    <span>You matter ♡</span>
+                </div>
+                <button id="logoutBtn" class="sidebar-logout-btn" type="button">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    <span>Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CENTER WORKSPACE -->
+        <main class="center-workspace">
+            <!-- Main Dashboard Header -->
+            <header class="workspace-header">
+                <div class="greeting-block">
+                    <h1>Hello!</h1>
+                    <p>How would you like to communicate today?</p>
+                </div>
+
+                <div class="header-right-tools">
+                    <div class="search-box-wrap">
+                        <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input id="cardSearchInput" type="search" placeholder="Search cards..." aria-label="Search communication cards">
+                        <button id="clearSearchBtn" class="clear-search-btn hidden" type="button" aria-label="Clear search">×</button>
+                    </div>
+
+                    <button id="profileBadgeBtn" class="avatar-chip" type="button" title="Open profile &amp; accessibility settings">
+                        <span id="avatarInitials" class="avatar-circle">U</span>
+                        <span class="avatar-meta">
+                            <span id="profileNameDisplay" class="avatar-name">User</span>
+                            <span class="avatar-role">Profile</span>
+                        </span>
+                    </button>
+                </div>
+            </header>
+
+            <div id="statusToast" class="status-toast hidden" role="status" aria-live="polite"></div>
+
+            <!-- VIEW 1: HOME COMMUNICATION BOARD -->
+            <section id="view-home" class="view-panel active" aria-label="Communication dashboard">
+                <!-- Context Selection -->
+                <div class="section-block">
+                    <div class="section-label-row">
+                        <h2 class="section-title">Situation Context</h2>
+                        <button id="contextAllBtn" class="text-reset-btn hidden" type="button">Show all situations</button>
+                    </div>
+                    <div class="context-grid" role="group" aria-label="Situation context selection">
+                        <button class="context-btn" data-context="home" type="button">
+                            <span class="context-icon ctx-ivory">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+                                </svg>
+                            </span>
+                            <span>Home</span>
+                        </button>
+                        <button class="context-btn" data-context="college" type="button">
+                            <span class="context-icon ctx-sage">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                                </svg>
+                            </span>
+                            <span>College</span>
+                        </button>
+                        <button class="context-btn" data-context="hospital" type="button">
+                            <span class="context-icon ctx-blush">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="4"/>
+                                    <path d="M12 8v8M8 12h8"/>
+                                </svg>
+                            </span>
+                            <span>Hospital</span>
+                        </button>
+                        <button class="context-btn" data-context="everyday" type="button">
+                            <span class="context-icon ctx-lavender">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>
+                                </svg>
+                            </span>
+                            <span>Everyday</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Communication Categories -->
+                <div class="section-block">
+                    <div class="section-label-row">
+                        <h2 class="section-title">Communication Categories</h2>
+                        <button id="categoryAllBtn" class="text-reset-btn hidden" type="button">Show all categories</button>
+                    </div>
+                    <div id="categoryGrid" class="category-cards-grid" role="tablist" aria-label="Communication categories"></div>
+                </div>
+
+                <!-- Communication Cards Grid -->
+                <div class="section-block">
+                    <div class="section-label-row">
+                        <h2 id="cardsSectionHeading" class="section-title">All Communication Cards</h2>
+                        <div class="grid-meta-actions">
+                            <span id="visibleCountLabel" class="visible-count-label"></span>
+                            <button id="resetFiltersBtn" class="text-reset-btn hidden" type="button">Reset filters</button>
+                        </div>
+                    </div>
+                    <div id="cardGrid" class="card-grid" aria-live="polite"></div>
+                </div>
+
+                <!-- Quick Phrases -->
+                <div class="section-block quick-phrases-block">
+                    <div class="section-label-row">
+                        <h2 class="section-title quick-title">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#4A7053" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                            <span>Quick Phrases</span>
+                        </h2>
+                        <span class="section-hint">One-tap additions</span>
+                    </div>
+                    <div id="quickPhrasesRow" class="quick-phrases-row">
+                        <button class="quick-phrase-pill" data-card-id="emo-happy" type="button">
+                            <span class="qp-icon" aria-hidden="true">
+                                <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="#2D3B32" stroke-width="1.8"><circle cx="16" cy="16" r="12" fill="#FDE6A8"/><circle cx="12" cy="13.5" r="1.2" fill="#2D3B32"/><circle cx="20" cy="13.5" r="1.2" fill="#2D3B32"/><path d="M11 19c1.5 2.8 8.5 2.8 10 0" stroke-linecap="round"/></svg>
+                            </span>
+                            <span>I'm happy</span>
+                        </button>
+                        <button class="quick-phrase-pill" data-card-id="emo-sad" type="button">
+                            <span class="qp-icon" aria-hidden="true">
+                                <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="#2D3B32" stroke-width="1.8"><circle cx="16" cy="16" r="12" fill="#CFE1F2"/><circle cx="12" cy="13.5" r="1.2" fill="#2D3B32"/><circle cx="20" cy="13.5" r="1.2" fill="#2D3B32"/><path d="M11 21c1.5-2.6 8.5-2.6 10 0" stroke-linecap="round"/></svg>
+                            </span>
+                            <span>I'm sad</span>
+                        </button>
+                        <button class="quick-phrase-pill" data-card-id="ev-thanks" type="button">
+                            <span class="qp-icon" aria-hidden="true">
+                                <svg viewBox="0 0 32 32" width="24" height="24" fill="none"><path d="M16 26S6 20 6 12.5A5.5 5.5 0 0 1 16 9a5.5 5.5 0 0 1 10 3.5C26 20 16 26 16 26Z" fill="#DF6E79"/></svg>
+                            </span>
+                            <span>Thank you</span>
+                        </button>
+                        <button class="quick-phrase-pill" data-card-id="ev-please" type="button">
+                            <span class="qp-icon" aria-hidden="true">
+                                <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="#2D3B32" stroke-width="1.8" stroke-linejoin="round"><path d="M12 24V13l4-6 4 6v11h-8Z" fill="#F5DEC8"/><path d="M16 7v17"/></svg>
+                            </span>
+                            <span>Please</span>
+                        </button>
+                        <button class="quick-phrase-pill" data-card-id="req-stop" type="button">
+                            <span class="qp-icon" aria-hidden="true">
+                                <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="#2D3B32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17V9a1.4 1.4 0 1 1 2.8 0v6m0-7a1.4 1.4 0 1 1 2.8 0v7m0-6a1.4 1.4 0 1 1 2.8 0v6m0-4a1.4 1.4 0 1 1 2.8 0v6c0 4.2-2.4 7-6 7-3 0-5.2-2-6.2-4.8l-1-3.2a1.4 1.4 0 0 1 2.6-.9L10 17Z" fill="#D97A73"/></svg>
+                            </span>
+                            <span>Stop</span>
+                        </button>
+                        <button class="quick-phrase-pill" data-card-id="req-more" type="button">
+                            <span class="qp-icon" aria-hidden="true">
+                                <svg viewBox="0 0 32 32" width="24" height="24" fill="#2D3B32"><circle cx="9" cy="16" r="2.2"/><circle cx="16" cy="16" r="2.2"/><circle cx="23" cy="16" r="2.2"/></svg>
+                            </span>
+                            <span>More</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: MY MESSAGES (SAVED MESSAGES) -->
+            <section id="view-saved" class="view-panel" aria-label="My saved messages">
+                <div class="panel-card">
+                    <div class="panel-header-row">
+                        <div>
+                            <h2>My Messages</h2>
+                            <p class="panel-subtitle">Your saved phrases stored in your account. Speak them aloud, load into My Message, or delete.</p>
+                        </div>
+                    </div>
+                    <div id="savedMessagesList" class="saved-list"></div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: CUSTOM CARDS & KEYBOARD -->
+            <section id="view-custom" class="view-panel" aria-label="Custom cards and keyboard">
+                <div class="two-col-panel">
+                    <div class="panel-card">
+                        <h2>Create a Custom Card</h2>
+                        <p class="panel-subtitle">Add your own reusable visual card to any category. It is saved to your personal account.</p>
+                        <form id="customCardForm" class="stack-form">
+                            <label for="customCardLabel">Card Label</label>
+                            <input id="customCardLabel" type="text" placeholder="e.g., Juice, Project Lab, Wheelchair" maxlength="40" required>
+
+                            <label for="customCardCategory">Category</label>
+                            <select id="customCardCategory">
+                                <option value="emotions">Emotions</option>
+                                <option value="needs">Basic Needs</option>
+                                <option value="requests">Requests</option>
+                                <option value="everyday">Communication</option>
+                                <option value="social">Social</option>
+                                <option value="health">Health</option>
+                                <option value="college">College</option>
+                                <option value="daily">Home &amp; Daily Life</option>
+                            </select>
+
+                            <label>Choose an Icon</label>
+                            <div id="iconPicker" class="icon-picker" role="radiogroup" aria-label="Card icon picker"></div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="primary-btn">Save Custom Card</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel-card">
+                        <h2>Type a Custom Phrase</h2>
+                        <p class="panel-subtitle">Type any custom sentence to add it straight into My Message or speak it immediately.</p>
+                        <form id="typedPhraseForm" class="stack-form">
+                            <label for="typedPhraseInput">Your message</label>
+                            <textarea id="typedPhraseInput" rows="4" placeholder="e.g., Please turn down the volume" maxlength="160" required></textarea>
+                            <div class="form-actions">
+                                <button type="submit" class="primary-btn">Add to My Message</button>
+                                <button type="button" id="speakTypedDirectBtn" class="secondary-btn">Speak Directly</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: SETTINGS & PROFILE -->
+            <section id="view-settings" class="view-panel" aria-label="Settings and profile">
+                <div class="two-col-panel">
+                    <div class="panel-card">
+                        <h2>Profile &amp; Accessibility Settings</h2>
+                        <p class="panel-subtitle">Changes apply immediately and persist to your personal account.</p>
+                        <div class="stack-form">
+                            <div class="account-meta-box">
+                                <span>Signed in as: <strong id="accountFullName">—</strong></span>
+                                <span id="accountEmail" class="account-email">—</span>
+                            </div>
+
+                            <label for="profileNameInput">Display Profile Name</label>
+                            <input id="profileNameInput" type="text" value="User" maxlength="24">
+
+                            <label for="speechRateInput">Voice Speed: <span id="speechRateValue">1.0x</span></label>
+                            <input id="speechRateInput" type="range" min="0.6" max="1.4" step="0.1" value="1.0">
+
+                            <label class="toggle-row">
+                                <input id="largeCardsToggle" type="checkbox">
+                                <span>Larger communication cards</span>
+                            </label>
+
+                            <label class="toggle-row">
+                                <input id="highContrastToggle" type="checkbox">
+                                <span>High-contrast card borders</span>
+                            </label>
+
+                            <label class="toggle-row">
+                                <input id="autoSpeakToggle" type="checkbox">
+                                <span>Speak each card aloud when tapped</span>
+                            </label>
+                        </div>
+
+                        <div class="settings-footer-link">
+                            <button id="openAboutBtn" type="button" class="secondary-btn">About Project &amp; Technical Details</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-card">
+                        <h2>Account Security</h2>
+                        <p class="panel-subtitle">Update your password. Passwords are protected with BCrypt hashing.</p>
+                        <form id="changePasswordForm" class="stack-form">
+                            <label for="currentPasswordInput">Current Password</label>
+                            <input id="currentPasswordInput" type="password" autocomplete="current-password" required>
+
+                            <label for="newPasswordInput">New Password</label>
+                            <input id="newPasswordInput" type="password" autocomplete="new-password" minlength="8" placeholder="8+ chars with letter &amp; number" required>
+
+                            <div class="form-actions">
+                                <button type="submit" class="primary-btn">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: ABOUT PROJECT / TECHNICAL DETAILS -->
+            <section id="view-about" class="view-panel" aria-label="About Silent Signals">
+                <div class="panel-card">
+                    <div class="about-header-row">
+                        <div>
+                            <h2>About Silent Signals</h2>
+                            <p class="panel-subtitle">Java OOPS architecture, BCrypt authentication, and embedded H2 persistence.</p>
+                        </div>
+                        <button id="backToSettingsBtn" type="button" class="secondary-btn">Back to Settings</button>
+                    </div>
+
+                    <ul class="oops-summary-list">
+                        <li><strong>Abstraction:</strong> <code>Speakable</code> interface and abstract base class <code>CommunicationCard</code> declaring <code>formatForMessage()</code>, <code>getCardColor()</code>, <code>getCardType()</code>, and <code>getBehaviorTag()</code>.</li>
+                        <li><strong>Encapsulation:</strong> Validated private fields in <code>User</code>, <code>UserPreferences</code>, <code>CommunicationCard</code>, <code>Category</code>, <code>Message</code>, and <code>MessageService</code> with unmodifiable list getters.</li>
+                        <li><strong>Inheritance:</strong> <code>EmotionCard</code>, <code>NeedCard</code>, <code>RequestCard</code>, <code>GreetingCard</code>, <code>SocialCard</code>, <code>HealthCard</code>, <code>AcademicCard</code>, and <code>DailyLifeCard</code> extend <code>CommunicationCard</code>.</li>
+                        <li><strong>Polymorphism:</strong> Overridden <code>formatForMessage()</code> dispatched dynamically in <code>Message.buildCombinedMessage()</code>, alongside overloaded <code>saveCurrentMessage()</code> methods.</li>
+                        <li><strong>Security &amp; Persistence:</strong> <code>AuthService</code> hashes passwords with BCrypt and issues <code>HttpOnly</code> session cookies; <code>UserRepository</code> persists user-scoped cards, saved messages, and preferences in H2.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- RIGHT PANEL: MY MESSAGE COMPOSER -->
+        <aside class="composer-panel" aria-label="My Message composer">
+            <div class="composer-card">
+                <div class="composer-header">
+                    <div>
+                        <h2>My Message</h2>
+                        <span id="composerCount" class="composer-count">0 cards selected</span>
+                    </div>
+                    <button id="saveQuickBtn" class="composer-save-btn" type="button" title="Save this message to My Messages">
+                        Save
+                    </button>
+                </div>
+
+                <!-- Inline Save Title Form -->
+                <form id="saveDrawer" class="save-drawer hidden" aria-label="Save message title">
+                    <label for="saveTitleInput">Title for My Messages</label>
+                    <input id="saveTitleInput" type="text" maxlength="80" placeholder="e.g., Morning Check-In" required>
+                    <div class="save-drawer-actions">
+                        <button type="submit" class="primary-btn small-btn">Save</button>
+                        <button type="button" id="cancelSaveBtn" class="secondary-btn small-btn">Cancel</button>
+                    </div>
+                </form>
+
+                <!-- Selected Card Chips in Sequence -->
+                <div id="selectedChips" class="composer-chips" aria-live="polite">
+                    <p class="composer-empty">Tap any communication card or quick phrase to start building your message.</p>
+                </div>
+
+                <!-- Combined Sentence Preview -->
+                <div id="combinedSentenceBar" class="composer-sentence hidden" aria-live="polite">
+                    <span class="combined-label">Spoken Sentence</span>
+                    <p id="combinedSentenceText" class="combined-text"></p>
+                </div>
+
+                <!-- Composer Controls -->
+                <div class="composer-actions">
+                    <button id="speakBtn" class="composer-speak-btn" type="button">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                        </svg>
+                        <span>Speak</span>
+                    </button>
+
+                    <div class="composer-secondary-row">
+                        <button id="backspaceBtn" class="composer-util-btn" type="button">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                                <line x1="18" y1="9" x2="12" y2="15"/>
+                                <line x1="12" y1="9" x2="18" y2="15"/>
+                            </svg>
+                            <span>Undo</span>
+                        </button>
+                        <button id="clearBtn" class="composer-util-btn clear" type="button">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"/>
+                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                            </svg>
+                            <span>Clear</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
