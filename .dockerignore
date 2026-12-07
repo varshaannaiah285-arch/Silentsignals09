@@ -1,0 +1,9 @@
+.git
+out
+data
+*.class
+*.log
+*.mv.db
+*.trace.db
+.DS_Store
+Thumbs.db

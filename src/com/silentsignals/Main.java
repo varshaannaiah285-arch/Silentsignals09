@@ -17,14 +17,8 @@ import java.nio.file.Paths;
 public class Main {
 
     public static void main(String[] args) throws Exception {
-        int port = 8080;
-        if (args.length > 0) {
-            try {
-                port = Integer.parseInt(args[0]);
-            } catch (NumberFormatException ex) {
-                System.err.println("Invalid port number '" + args[0] + "'. Using default port 8080.");
-            }
-        }
+        int port = resolvePort(args);
+        String host = "0.0.0.0";
 
         Path webRoot = Paths.get("web").toAbsolutePath().normalize();
         if (!Files.exists(webRoot)) {
@@ -36,7 +30,7 @@ public class Main {
         AuthService authService = new AuthService(userRepository);
         MessageService messageService = new MessageService(userRepository);
 
-        SilentSignalsServer server = new SilentSignalsServer(port, webRoot, authService, messageService);
+        SilentSignalsServer server = new SilentSignalsServer(host, port, webRoot, authService, messageService);
         try {
             server.start();
         } catch (BindException ex) {
@@ -47,11 +41,31 @@ public class Main {
 
         System.out.println("====================================================");
         System.out.println("  Silent Signals - Non-Verbal Communication Assistant");
-        System.out.println("  Landing Page: http://localhost:" + port + "/");
-        System.out.println("  Login Page:   http://localhost:" + port + "/login");
-        System.out.println("  Dashboard:    http://localhost:" + port + "/app");
+        System.out.println("  Listening on: http://" + host + ":" + port + "/");
+        System.out.println("  Landing Page: /");
+        System.out.println("  Login Page:   /login");
+        System.out.println("  Dashboard:    /app");
         System.out.println("  H2 Database:  ./data/silentsignals");
         System.out.println("  Press Ctrl+C to stop the server.");
         System.out.println("====================================================");
+    }
+
+    private static int resolvePort(String[] args) {
+        if (args.length > 0 && args[0] != null && !args[0].trim().isEmpty()) {
+            try {
+                return Integer.parseInt(args[0].trim());
+            } catch (NumberFormatException ex) {
+                System.err.println("Invalid port argument '" + args[0] + "'. Checking PORT env var.");
+            }
+        }
+        String envPort = System.getenv("PORT");
+        if (envPort != null && !envPort.trim().isEmpty()) {
+            try {
+                return Integer.parseInt(envPort.trim());
+            } catch (NumberFormatException ex) {
+                System.err.println("Invalid PORT environment variable '" + envPort + "'. Using default port 8080.");
+            }
+        }
+        return 8080;
     }
 }

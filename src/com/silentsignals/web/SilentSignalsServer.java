@@ -20,6 +20,7 @@ import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.Executors;
 
 /**
  * Lightweight built-in Java HTTP server serving public landing/auth pages,
@@ -27,6 +28,7 @@ import java.util.Optional;
  */
 public class SilentSignalsServer {
 
+    private final String host;
     private final int port;
     private final Path webRoot;
     private final AuthService authService;
@@ -34,6 +36,11 @@ public class SilentSignalsServer {
     private HttpServer server;
 
     public SilentSignalsServer(int port, Path webRoot, AuthService authService, MessageService messageService) {
+        this("0.0.0.0", port, webRoot, authService, messageService);
+    }
+
+    public SilentSignalsServer(String host, int port, Path webRoot, AuthService authService, MessageService messageService) {
+        this.host = (host == null || host.trim().isEmpty()) ? "0.0.0.0" : host.trim();
         this.port = port;
         this.webRoot = webRoot;
         this.authService = authService;
@@ -41,7 +48,13 @@ public class SilentSignalsServer {
     }
 
     public void start() throws IOException {
-        server = HttpServer.create(new InetSocketAddress(port), 0);
+        server = HttpServer.create(new InetSocketAddress(host, port), 0);
+
+        // Health Check
+        server.createContext("/health", exchange -> {
+            if (handlePreflight(exchange)) return;
+            sendJson(exchange, 200, "{\"status\":\"ok\"}");
+        });
 
         // Public & Auth Endpoints
         server.createContext("/api/auth/register", this::handleRegister);
@@ -68,7 +81,7 @@ public class SilentSignalsServer {
         // Pages & Static Assets
         server.createContext("/", this::handlePagesAndAssets);
 
-        server.setExecutor(null);
+        server.setExecutor(Executors.newFixedThreadPool(8));
         server.start();
     }
 
@@ -567,8 +580,11 @@ public class SilentSignalsServer {
     }
 
     private void setSessionCookie(HttpExchange exchange, String token, int maxAgeSeconds) {
+        String forwardedProto = exchange.getRequestHeaders().getFirst("X-Forwarded-Proto");
+        boolean isHttps = "https".equalsIgnoreCase(forwardedProto);
         String cookie = AuthService.SESSION_COOKIE_NAME + "=" + token
-                + "; Path=/; HttpOnly; SameSite=Lax; Max-Age=" + maxAgeSeconds;
+                + "; Path=/; HttpOnly; SameSite=Lax; Max-Age=" + maxAgeSeconds
+                + (isHttps ? "; Secure" : "");
         exchange.getResponseHeaders().add("Set-Cookie", cookie);
     }
 
